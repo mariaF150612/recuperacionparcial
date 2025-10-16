@@ -1,0 +1,569 @@
+/* Importar tipografías modernas */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto:wght@400;500&display=swap');
+
+/* Paleta de colores basada en el logo */
+:root {
+  --verde-logo: #659b84;
+  --gris-logo: #333333;
+  --negro: #000000;
+  --blanco: #ffffff;
+  --fondo-claro: #e9e9e9;
+}
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+/* Tipografía global */
+body {
+  font-family: 'Poppins', 'Roboto', sans-serif;
+  background-color: var(--fondo-claro);
+  color: var(--gris-logo);
+  line-height: 1.6;
+}
+
+/* Header fijo */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: var(--verde-logo);
+  color: var(--blanco);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  z-index: 1000;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: var(--blanco);
+  text-decoration: none;
+  font-weight: 500;
+  font-family: 'Roboto', sans-serif;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: var(--negro);
+}
+
+/* Espaciado para compensar el header fijo */
+body > section:first-of-type {
+  margin-top: 80px;
+}
+
+/* Banner principal */
+.banner {
+  position: relative;
+  text-align: center;
+}
+
+.logo img {
+    height: 80px;
+    vertical-align: middle;
+  }
+  
+
+.banner img {
+  width: 100%;
+  height: auto;
+  max-height: 500px;
+  object-fit: cover;
+}
+
+.slogan {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2em;
+  color: var(--blanco);
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 10px 20px;
+  border-radius: 10px;
+  animation: fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Video promocional */
+.video-promocional {
+  margin: 40px auto;
+  max-width: 800px;
+  text-align: center;
+}
+
+.video-promocional video {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Sección Sobre Nosotros */
+.sobre-nosotros {
+  padding: 40px 20px;
+  background-color: var(--blanco);
+}
+
+.sobre-nosotros h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: var(--verde-logo);
+}
+
+.mision-vision {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+}
+
+.mision, .vision {
+  flex: 1 1 300px;
+  background-color: #eef;
+  padding: 20px;
+  border-radius: 10px;
+  border-left: 5px solid var(--verde-logo);
+}
+
+.valores {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.valores ul {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  list-style: none;
+  font-size: 1.2em;
+}
+
+/* Servicios destacados */
+.servicios {
+  padding: 40px 20px;
+  background-color: var(--fondo-claro);
+}
+
+.servicios h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--verde-logo);
+}
+
+.servicios ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 0;
+}
+
+.servicios li {
+  background-color: var(--blanco);
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.servicios li:hover {
+  transform: translateY(-5px);
+}
+
+/* Llamado a la acción */
+.cta {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.boton-cta {
+  background-color: var(--negro);
+  color: var(--verde-logo);
+  padding: 15px 30px;
+  font-size: 1.2em;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.boton-cta:hover {
+  background-color: #000000;
+  transform: scale(1.05);
+}
+
+/* Footer */
+footer {
+  background-color: var(--verde-logo);
+  color: var(--blanco);
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+}
+
+/* Filtros */
+.filtros {
+    padding: 100px 20px 40px;
+    background-color: var(--blanco);
+    text-align: center;
+  }
+  
+  .filtros h1 {
+    margin-bottom: 20px;
+    color: var(--verde-logo);
+  }
+  
+  #filtro-form {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+  
+  #filtro-form select,
+  #filtro-form button {
+    padding: 10px 15px;
+    font-family: 'Roboto', sans-serif;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1em;
+  }
+  
+  #filtro-form button {
+    background-color: var(--verde-logo);
+    color: var(--blanco);
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  #filtro-form button:hover {
+    background-color: #004f2f;
+  }
+  
+  /* Galería de vehículos */
+  .catalogo {
+    padding: 40px 20px;
+    background-color: var(--fondo-claro);
+    text-align: center;
+  }
+  
+  .vehiculos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  
+  .vehiculo {
+    background-color: var(--blanco);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+  }
+  
+  .vehiculo:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  
+  .vehiculo img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 15px;
+  }
+  
+  .vehiculo h2 {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+    color: var(--gris-logo);
+  }
+  
+  .vehiculo p {
+    font-size: 1em;
+    margin-bottom: 10px;
+    color: var(--verde-logo);
+  }
+  
+  /* Carrusel de destacados */
+  .destacados {
+    padding: 60px 20px;
+    background-color: var(--blanco);
+    text-align: center;
+  }
+  
+  .destacados h2 {
+    margin-bottom: 30px;
+    color: var(--verde-logo);
+  }
+  
+  .carrusel {
+    display: flex;
+    overflow-x: auto;
+    gap: 20px;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 10px;
+  }
+  
+  .slide {
+    min-width: 300px;
+    scroll-snap-align: start;
+    flex-shrink: 0;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+  
+  .slide img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+/* Sección de reserva */
+.reserva {
+    padding: 100px 20px 40px;
+    max-width: 600px;
+    margin: auto;
+    background-color: var(--blanco);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  
+  .reserva h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--verde-logo);
+  }
+  
+  /* Formulario de alquiler */
+  form label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 500;
+    color: var(--gris-logo);
+  }
+  
+  form input,
+  form select,
+  form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 1em;
+  }
+  
+  form textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+  
+  /* Mensajes de error (si los usas visualmente) */
+  .error {
+    color: red;
+    font-size: 0.9em;
+    margin-top: 5px;
+  }
+  
+  /* Resumen del vehículo seleccionado */
+  .resumen {
+    background-color: #eef;
+    padding: 15px;
+    border-left: 5px solid var(--verde-logo);
+    margin-bottom: 20px;
+    border-radius: 6px;
+    font-weight: 500;
+    color: var(--gris-logo);
+  }
+  
+  /* Botón de confirmación */
+  .boton-cta {
+    margin-top: 20px;
+    display: block;
+    width: 100%;
+    background-color: var(--dorado-suave);
+    color: var(--verde-logo);
+    padding: 15px;
+    font-size: 1.1em;
+    text-align: center;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .boton-cta:hover {
+    background-color: #000000;
+  }
+  
+  /* Sección principal de contacto */
+.contacto {
+    padding: 100px 20px 40px;
+    max-width: 900px;
+    margin: auto;
+  }
+  
+  /* Información de contacto */
+  .info-contacto h2 {
+    color: var(--verde-logo);
+    margin-bottom: 15px;
+  }
+  
+  .info-contacto p {
+    margin: 5px 0;
+    color: var(--gris-logo);
+  }
+  
+  .mapa iframe {
+    width: 100%;
+    height: 300px;
+    border: none;
+    border-radius: 10px;
+    margin-bottom: 20px;
+  }
+  
+  /* Redes sociales */
+  .redes a {
+    margin-right: 15px;
+    font-size: 1.5em;
+    color: var(--verde-logo);
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  
+  .redes a:hover {
+    color: var(--negro);
+  }
+  
+  /* Formulario de contacto */
+  .formulario-contacto form {
+    background-color: var(--blanco);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  
+  .formulario-contacto label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 500;
+    color: var(--gris-logo);
+  }
+  
+  .formulario-contacto input,
+  .formulario-contacto textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 1em;
+  }
+  
+  .formulario-contacto textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+  
+  .formulario-contacto button {
+    margin-top: 20px;
+    background-color: var(--negro);
+    color: var(--verde-logo);
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+  }
+  
+  .formulario-contacto button:hover {
+    background-color: #000000;
+  }
+  
+  /* Testimonios */
+  .testimonios {
+    margin: 60px 0;
+  }
+  
+  .testimonios h2 {
+    text-align: center;
+    color: var(--verde-logo);
+    margin-bottom: 20px;
+  }
+  
+  .carrusel-testimonios {
+    display: flex;
+    overflow-x: auto;
+    gap: 20px;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 10px;
+  }
+  
+  .testimonio {
+    min-width: 300px;
+    scroll-snap-align: start;
+    background-color: #eef;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    font-style: italic;
+    color: var(--gris-logo);
+  }
+  
+  .testimonio strong {
+    display: block;
+    margin-top: 10px;
+    font-style: normal;
+    color: var(--verde-logo);
+  }
+  
+  /* Horarios de atención */
+  .horarios {
+    margin-top: 40px;
+  }
+  
+  .horarios h2 {
+    color: var(--verde-logo);
+    margin-bottom: 15px;
+  }
+  
+  .horarios table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+  
+  .horarios th,
+  .horarios td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+  }
+  
+  .horarios th {
+    background-color: var(--verde-logo);
+    color: var(--blanco);
+  }
+  

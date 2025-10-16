@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alquiler</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="Copilot_20251016_011230.png" >
+        </div>
+      <nav>
+         <ul>
+         <li><a href="index.html">Inicio</a></li>
+         <li><a href="vehiculos.html">Vehículos</a></li>
+         <li><a href="alquiler.html">Alquiler</a></li>
+         <li><a href="contacto.html">Contacto</a></li>
+         </ul>
+      </nav>
+    </header>
+  
+    <section class="reserva">
+      <h1>Solicita tu reserva</h1>
+  
+      <!-- Resumen del vehículo seleccionado -->
+      <div class="resumen" id="resumen-vehiculo" style="display:none;"></div>
+  
+      <form id="form-reserva">
+        <label>Nombre completo:</label>
+        <input type="text" name="nombre" required>
+  
+        <label>Correo electrónico:</label>
+        <input type="email" name="email" required>
+  
+        <label>Tipo de vehículo:</label>
+        <select name="tipo">
+          <option>Sedán</option>
+          <option>SUV</option>
+          <option>Camioneta</option>
+          <option>Deportivo</option>
+        </select>
+  
+        <label>Fecha de alquiler:</label>
+        <input type="date" name="inicio" required>
+  
+        <label>Fecha de devolución:</label>
+        <input type="date" name="fin" required>
+  
+        <label>Comentarios adicionales:</label>
+        <textarea name="comentarios"></textarea>
+  
+        <button type="submit" class="boton-cta">Confirmar y enviar</button>
+      </form>
+    </section>
+  
+
+  
+    <!-- Validación y resumen dinámico -->
+    <script>
+      // Mostrar resumen si viene desde vehiculos.html
+      const params = new URLSearchParams(window.location.search);
+      const vehiculo = params.get('vehiculo');
+      if (vehiculo) {
+        const resumen = document.getElementById('resumen-vehiculo');
+        resumen.style.display = 'block';
+        resumen.textContent = `Has seleccionado el vehículo: ${vehiculo}`;
+      }
+  
+      // Validación en tiempo real
+      const form = document.getElementById('form-reserva');
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const nombre = form.nombre.value.trim();
+        const email = form.email.value.trim();
+        const inicio = form.inicio.value;
+        const fin = form.fin.value;
+  
+        if (!nombre || !email || !inicio || !fin) {
+          alert("Por favor completa todos los campos obligatorios.");
+          return;
+        }
+  
+        if (new Date(inicio) > new Date(fin)) {
+          alert("La fecha de devolución debe ser posterior a la de alquiler.");
+          return;
+        }
+  
+        alert("¡Reserva enviada con éxito!");
+        form.reset();
+      });
+    </script>
+</body>
+</html>

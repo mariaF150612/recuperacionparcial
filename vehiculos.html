@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehiculos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <header>
+        <div class="logo">
+            <img src="Copilot_20251016_011230.png" >
+        </div>
+      <nav>
+         <ul>
+         <li><a href="index.html">Inicio</a></li>
+         <li><a href="vehiculos.html">Vehículos</a></li>
+         <li><a href="alquiler.html">Alquiler</a></li>
+         <li><a href="contacto.html">Contacto</a></li>
+         </ul>
+      </nav>
+    </header>
+
+  <!-- Filtros -->
+  <section class="filtros">
+    <h1>Filtra tu vehículo ideal</h1>
+    <form id="filtro-form">
+      <select name="tipo">
+        <option value="">Tipo</option>
+        <option value="sedan">Sedán</option>
+        <option value="suv">SUV</option>
+        <option value="camioneta">Camioneta</option>
+      </select>
+      <select name="marca">
+        <option value="">Marca</option>
+        <option value="toyota">Toyota</option>
+        <option value="mazda">Mazda</option>
+        <option value="chevrolet">Chevrolet</option>
+      </select>
+      <select name="precio">
+        <option value="">Precio</option>
+        <option value="120000">Hasta $129.999</option>
+        <option value="150000">Hasta $159.999</option>
+        <option value="180000">Hasta $199.999</option>
+      </select>
+      <button type="submit">Aplicar filtros</button>
+    </form>
+  </section>
+
+  <!-- Galería de vehículos -->
+  <main class="catalogo">
+    <div class="vehiculos-grid">
+      <div class="vehiculo" data-tipo="sedan" data-marca="mazda" data-precio="120000">
+        <img src="2026-mazda-3-hatchback-2.5-s-premium" alt="Mazda 3">
+        <h2>Mazda 3</h2>
+        <p>Tipo: Sedán</p>
+        <p>Desde $129.999 COP/día</p>
+        <a href="alquiler.html?vehiculo=Mazda3" class="boton-cta">Reservar este vehículo</a>
+      </div>
+
+      <div class="vehiculo" data-tipo="suv" data-marca="toyota" data-precio="150000">
+        <img src="2colores_0013_rav4_xle_blanco_perlado.png" alt="Toyota RAV4">
+        <h2>Toyota RAV4</h2>
+        <p>Tipo: SUV</p>
+        <p>Desde $159.999 COP/día</p>
+        <a href="alquiler.html?vehiculo=RAV4" class="boton-cta">Reservar este vehículo</a>
+      </div>
+
+      <div class="vehiculo" data-tipo="camioneta" data-marca="chevrolet" data-precio="180000">
+        <img src="silverado-z71-gris-oscuro-metalico.avif" alt="Chevrolet Silverado">
+        <h2>Chevrolet Silverado</h2>
+        <p>Tipo: Camioneta</p>
+        <p>Desde $199.999 COP/día</p>
+        <a href="alquiler.html?vehiculo=Silverado" class="boton-cta">Reservar este vehículo</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Carrusel de destacados -->
+  <section class="destacados">
+    <h2>Vehículos que pronto estaràn disponibles</h2>
+    <div class="carrusel">
+      <div class="slide"><img src="2025HOC171935122_1280_01_sm.png" alt="Destacado 1"></div>
+      <div class="slide"><img src="swift-glx-gris-acero.png" alt="Destacado 2"></div>
+      <div class="slide"><img src="volkswagen-jetta.png" alt="Destacado 3"></div>
+    </div>
+  </section>
+
+
+  <!-- Script para filtros -->
+  <script>
+    document.getElementById('filtro-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const tipo = this.tipo.value;
+      const marca = this.marca.value;
+      const precio = this.precio.value;
+      document.querySelectorAll('.vehiculo').forEach(card => {
+        const match =
+          (!tipo || card.dataset.tipo === tipo) &&
+          (!marca || card.dataset.marca === marca) &&
+          (!precio || parseInt(card.dataset.precio) <= parseInt(precio));
+        card.style.display = match ? 'block' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
